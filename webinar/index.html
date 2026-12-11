@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ആദ്യം validate, പിന്നെ build · Live Webinar in Malayalam · shyju.tech</title>
+<meta name="description" content="Job-ന് ഒപ്പം side project: face കാണിക്കാതെ ഒരു Instagram page-ൽ ആദ്യം audience, പിന്നെ build. AI daily content ചെയ്യും. Sat 23 Jan 2027, 7 PM IST · ₹499 · Malayalam · by Shyju M (@shyju.tech).">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#101828">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shyju-tech.vercel.app/webinar/">
+<meta property="og:title" content="ആദ്യം audience, പിന്നെ product · Live Webinar in Malayalam · ₹499">
+<meta property="og:description" content="Full product build ചെയ്യുന്നതിന് മുമ്പ് idea validate ചെയ്യാൻ ഒരു faceless page. AI system live ആയി. Sat 23 Jan, 7 PM IST.">
+<meta property="og:image" content="https://shyju-tech.vercel.app/webinar/shyju.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Anek+Malayalam:wght@500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#121212;--muted:#5b5b6b;--line:#ece6f5;--cream:#fdf7ec;--lilac:#f3ecff;--card:#fff;
+  --yellow:#ffe55c;--pink:#ffc9dc;--green:#c8f2cf;--blue:#d6d8ff;--peach:#ffd9b3;
+  --red:#ef1f4b;--navy:#101828;
+  --f:Poppins,"Anek Malayalam",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--f);color:var(--ink);line-height:1.6;padding-bottom:84px;overflow-x:hidden;
+  background:radial-gradient(circle at 90% 0%,#fff3d6 0,transparent 35%),radial-gradient(circle at 0% 40%,#ffe1ec 0,transparent 30%),linear-gradient(170deg,var(--cream),var(--lilac));background-attachment:fixed}
+a{color:inherit}img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.hl{position:relative;display:inline-block;z-index:1;padding:0 .14em}
+.hl::before{content:"";position:absolute;inset:16% -2px 4% -2px;z-index:-1;border-radius:10px 22px 14px 20px;transform:rotate(-1.2deg)}
+.y::before{background:var(--yellow)}.p::before{background:var(--pink)}.g::before{background:var(--green)}.b::before{background:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:800 17px var(--f);padding:16px 28px;border-radius:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 14px 30px rgba(239,31,75,.32)}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.btn-sm{padding:10px 18px;font-size:15px;border-radius:12px}
+section{padding:72px 0;scroll-margin-top:72px}
+h2{font:900 clamp(30px,4.6vw,50px)/1.12 var(--f);letter-spacing:-1px;margin-bottom:14px}
+.lead{font-size:18px;color:var(--muted);max-width:640px}
+.kicker{font-size:28px;color:#333}
+
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(253,247,236,.82);border-bottom:1px solid rgba(0,0,0,.04)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.logo{font:900 22px Poppins;letter-spacing:-.5px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo .dot{width:30px;height:30px;border-radius:9px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-size:16px}
+.logo .stop{color:var(--red)}
+
+/* hero */
+.hero{padding:46px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:7px 14px 7px 10px;font:700 14px var(--f);box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.live{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(239,31,75,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(239,31,75,0)}100%{box-shadow:0 0 0 0 rgba(239,31,75,0)}}
+.hero h1{font:900 clamp(36px,5.6vw,64px)/1.12 var(--f);letter-spacing:-1.5px;margin:18px 0 0}
+.hero .sub{font-size:19px;color:var(--muted);margin:20px 0 24px;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{background:#fff;border-radius:12px;padding:8px 14px;font:700 15px var(--f);box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ctas .hand{font-size:24px;color:#333;margin-top:8px;display:block;width:100%}
+.photo-card{position:relative;justify-self:center;width:min(380px,88%)}
+.photo-card .frame{border-radius:32px;overflow:hidden;transform:rotate(2.5deg);box-shadow:0 30px 60px rgba(30,20,60,.22);border:8px solid #fff;background:#fff}
+.photo-card img{aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;width:100%;height:auto}
+.photo-card::before{content:"";position:absolute;inset:-26px -30px -20px -24px;z-index:-1;border-radius:46% 54% 42% 58%/52% 44% 56% 48%;background:conic-gradient(from 200deg,var(--yellow),var(--pink),var(--blue),var(--green),var(--yellow));filter:blur(2px);opacity:.85;transform:rotate(-6deg)}
+.photo-card{isolation:isolate}
+.sticker{position:absolute;background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 12px 28px rgba(0,0,0,.14);font:800 18px Poppins;white-space:nowrap;line-height:1.25}
+.sticker small{display:block;font:600 12px var(--f);color:var(--muted)}
+.s1{left:-38px;top:12%;transform:rotate(-5deg);background:var(--yellow)}
+.s2{right:-30px;top:46%;transform:rotate(4deg)}
+.s3{left:-22px;bottom:7%;transform:rotate(-3deg);background:var(--green)}
+
+/* pipeline band */
+.band{background:var(--navy);color:#fff;border-radius:32px;padding:38px 30px;margin:0 20px}
+.band h2{color:#fff}.band .lead{color:#c7cbe0}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.flow span{background:#1d2740;border:1px solid #2c3858;border-radius:14px;padding:10px 16px;font:700 16px var(--f)}
+.flow span.k{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.flow i{font-style:normal;color:#7d87a8;font-weight:800}
+.band .you{margin-top:18px;font-size:15px;color:#c7cbe0}
+.band .you b{color:var(--yellow)}
+
+/* proof */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.stat{border-radius:24px;padding:24px 20px;box-shadow:0 10px 26px rgba(0,0,0,.06)}
+.stat b{display:block;font:900 clamp(34px,5vw,52px)/1 Poppins;letter-spacing:-1.5px}
+.stat span{font-weight:600;color:#333}
+.stat:nth-child(1){background:var(--yellow)}.stat:nth-child(2){background:var(--pink)}.stat:nth-child(3){background:var(--green)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+
+/* agenda */
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:24px}
+.step{background:#fff;border-radius:22px;padding:20px;box-shadow:0 8px 22px rgba(0,0,0,.05)}
+.step .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:900 18px Poppins;margin-bottom:12px}
+.step:nth-child(4n+1) .n{background:var(--yellow)}.step:nth-child(4n+2) .n{background:var(--pink)}.step:nth-child(4n+3) .n{background:var(--green)}.step:nth-child(4n+4) .n{background:var(--blue)}
+.step h3{font:800 19px/1.3 var(--f);margin-bottom:4px}
+.step p{color:var(--muted);font-size:15px}
+
+/* two col */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.box{background:#fff;border-radius:26px;padding:26px;box-shadow:0 10px 26px rgba(0,0,0,.05)}
+.box h3{font:800 22px var(--f);margin-bottom:12px}
+.ticks{list-style:none;display:grid;gap:12px}
+.ticks li{padding-left:34px;position:relative}
+.ticks li::before{content:"✓";position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:8px;background:var(--green);font:900 14px/24px Poppins;text-align:center}
+.who li::before{content:"★";background:var(--blue)}
+.need li::before{content:"!";background:var(--yellow)}
+
+/* host */
+.host{display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:center}
+.host img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;height:auto;transform:rotate(-2deg);border:7px solid #fff;box-shadow:0 22px 44px rgba(30,20,60,.18)}
+.host .role{color:var(--muted);margin:-6px 0 14px}
+
+/* seats */
+.seats{background:var(--navy);color:#fff;border-radius:32px;padding:34px 28px;display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center}
+.seats h2{color:#fff}.seats p{color:#c7cbe0}
+.seats .price{font:900 56px/1 Poppins;color:var(--yellow);letter-spacing:-2px}
+.seats .price small{font:700 16px var(--f);color:#c7cbe0;letter-spacing:0;margin-left:6px}
+.cd{display:flex;gap:10px;margin:16px 0 20px}
+.cd div{flex:1;background:#1d2740;border-radius:16px;padding:12px 6px;text-align:center}
+.cd b{display:block;font:900 30px Poppins;color:#fff}
+.cd span{font-size:12px;color:#9aa2bd}
+.honest{border-left:5px solid var(--yellow);padding:6px 0 6px 16px;color:var(--muted);margin-top:18px;max-width:760px}
+
+/* faq */
+details{background:#fff;border-radius:18px;padding:16px 20px;margin-bottom:10px;box-shadow:0 6px 16px rgba(0,0,0,.04)}
+summary{font:800 17px var(--f);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";font:900 22px Poppins;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:8px;color:var(--muted)}
+
+footer{text-align:center;padding:40px 20px 30px;color:var(--muted);font-size:14px}
+footer .links{display:flex;gap:18px;justify-content:center;margin-bottom:8px;font-weight:700}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(253,247,236,.94);backdrop-filter:blur(10px);border-top:1px solid rgba(0,0,0,.06);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.sticky .wrap{display:flex;align-items:center;gap:12px;padding:0}
+.sticky .t{flex:1;font:800 15px/1.3 var(--f)}
+.sticky .t span{display:block;font:600 12px var(--f);color:var(--muted)}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}.photo-card{margin-top:24px}
+  .s1{left:-8px}.s2{right:-8px}.s3{left:-4px}
+  .two,.seats,.host{grid-template-columns:1fr}
+  .host img{max-width:280px;justify-self:center}
+  .band{margin:0 12px;padding:30px 20px}
+  .stats{grid-template-columns:1fr 1fr 1fr;gap:10px}.stat{padding:16px 12px;border-radius:18px}.stat span{font-size:13px}
+}
+@media(max-width:480px){.stat b{font-size:28px;letter-spacing:-1px}.stat span{font-size:12px;line-height:1.3;display:block;margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.live{animation:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="/" aria-label="shyju.tech home"><span class="dot" aria-hidden="true">⚡</span><span>shyju<span class="stop">.</span>tech</span></a>
+  <a class="btn btn-red btn-sm" href="#register">Register · ₹499</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="tag"><span class="live" aria-hidden="true"></span>Live webinar · Malayalam</span>
+    <h1>ആദ്യം validate, <span class="hl y">പിന്നെ build</span></h1>
+    <p class="sub">Job-ന് ഒപ്പം side project ആലോചിക്കുന്നവർക്ക്. Face കാണിക്കാതെ ഒരു Instagram page-ൽ <b>ആദ്യം audience</b>, ആളുകൾക്ക് വേണോ എന്ന് നോക്കിയിട്ട് full product. Daily content AI ചെയ്യും, നിങ്ങൾ approve ചെയ്താൽ മതി. ഒരു <b>പുതിയ page-ൽ</b> zero-ൽ നിന്ന് live ആയി കാണിക്കുന്നു.</p>
+    <div class="chips"><span class="chip">🗓️ Sat, 23 Jan 2027</span><span class="chip">⏰ 7–9 PM IST</span><span class="chip">💻 Google Meet</span><span class="chip">🎥 Recording included</span></div>
+    <div class="ctas">
+      <a class="btn btn-red" href="#register">Seat ഉറപ്പിക്കൂ · ₹499 →</a>
+      <a class="btn btn-ghost" href="#agenda">എന്ത് പഠിക്കും?</a>
+      <span class="hand">10 പേർ ഇല്ലെങ്കിൽ cancel, full refund ✓</span>
+    </div>
+  </div>
+  <div class="photo-card">
+    <div class="frame"><img src="shyju.jpg" alt="Shyju M, host of the webinar" width="800" height="1000"></div>
+    <div class="sticker s1">1.26L views<small>one faceless AI reel</small></div>
+    <div class="sticker s2">24K+<small>followers @shyju.tech</small></div>
+    <div class="sticker s3">Live ✓<small>Malayalam · 2 hrs</small></div>
+  </div>
+</div></header>
+
+<div class="band">
+  <h2>ഒരു idea, <span class="hl y" style="color:var(--ink)">7 steps</span>, content എല്ലാം AI</h2>
+  <p class="lead">മാസങ്ങൾ build ചെയ്തിട്ട് ആരും use ചെയ്യാത്ത product-നെക്കാൾ നല്ലത്: ആദ്യം follow ചെയ്യുന്ന ആളുകൾ, പിന്നെ അവർ ചോദിക്കുന്നത് build ചെയ്യുക.</p>
+  <div class="flow" aria-label="Pipeline">
+    <span>💡 Idea</span><i>→</i><span>📱 Faceless page</span><i>→</i><span>🎬 AI reels</span><i>→</i><span>🎁 Freebie + Auto-DM</span><i>→</i><span>💬 Comments &amp; DMs</span><i>→</i><span>📊 Demand check</span><i>→</i><span class="k">🛠️ Build</span>
+  </div>
+  <p class="you">Content AI ഉണ്ടാക്കും, നിങ്ങൾ <b>approve</b> ചെയ്യും. ദിവസം ~1 മണിക്കൂർ, job-നെ ബാധിക്കാതെ.</p>
+</div>
+
+<section><div class="wrap">
+  <p class="kicker hand">proof first</p>
+  <h2>ഇത് ഞാൻ <span class="hl p">ശരിക്കും</span> ചെയ്യുന്നതാണ്</h2>
+  <p class="lead">എന്റെ ഒരു faceless Malayalam Excel page. Product launch ചെയ്യുന്നതിന് മുമ്പ് audience ഉണ്ടാക്കാൻ തുടങ്ങിയത്. Reels എല്ലാം ഈ system വെച്ച്.</p>
+  <div class="stats">
+    <div class="stat"><b>1.26L</b><span>views, one reel</span></div>
+    <div class="stat"><b>5K+</b><span>saves</span></div>
+    <div class="stat"><b>~2K</b><span>new follows</span></div>
+  </div>
+  <p class="note">ഒരു giveaway reel-ന്റെ Instagram Insights. Flop ആയ reels-ഉം webinar-ൽ കാണിക്കും.</p>
+</div></section>
+
+<section id="agenda"><div class="wrap">
+  <p class="kicker hand">2 hours, live</p>
+  <h2>Webinar-ൽ <span class="hl g">കാണുന്നത്</span></h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Idea + audience</h3><p>നിങ്ങളുടെ side project idea-ക്ക് ആരാണ് audience, അവർ എന്ത് കാണുന്നു എന്ന് AI വെച്ച് research.</p></div>
+    <div class="step"><div class="n">2</div><h3>Faceless page + freebie</h3><p>Face കാണിക്കാതെ page setup. Idea-യുമായി ബന്ധമുള്ള free PDF / template.</p></div>
+    <div class="step"><div class="n">3</div><h3>Script + AI voice</h3><p>മലയാളം script, natural AI voiceover.</p></div>
+    <div class="step"><div class="n">4</div><h3>Reel, editing ഇല്ലാതെ</h3><p>Animated reel തനിയെ render ആകുന്നു.</p></div>
+    <div class="step"><div class="n">5</div><h3>Caption + posting</h3><p>"…more"-ന് മുകളിൽ നിൽക്കുന്ന hook, പിന്നെ post.</p></div>
+    <div class="step"><div class="n">6</div><h3>Auto-DM</h3><p>Keyword comment ചെയ്താൽ freebie DM-ൽ. ആർക്കാണ് interest എന്ന് അവിടെ കാണാം.</p></div>
+    <div class="step"><div class="n">7</div><h3>Demand check</h3><p>Saves, comments, DMs, waitlist: build ചെയ്യണോ, idea മാറ്റണോ എന്ന് തീരുമാനിക്കാൻ. എന്റെ flops ഉൾപ്പെടെ.</p></div>
+    <div class="step"><div class="n">8</div><h3>Live Q&amp;A</h3><p>നിങ്ങളുടെ idea-ക്ക് എങ്ങനെ use ചെയ്യാം.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="two">
+    <div class="box"><h3>നിങ്ങൾക്ക് കിട്ടുന്നത്</h3><ul class="ticks">
+      <li>2 മണിക്കൂർ live session + full recording</li>
+      <li>Starter kit: setup checklist, prompt pack, script / caption / DM templates</li>
+      <li>7 ദിവസം WhatsApp group-ൽ സംശയങ്ങൾ ചോദിക്കാം</li>
+    </ul></div>
+    <div class="box"><h3>ആർക്കു വേണ്ടി</h3><ul class="ticks who">
+      <li><b>Job ഉള്ളവർ:</b> side project-ന് ദിവസം കുറച്ച് സമയം മാത്രം ഉള്ളവർ</li>
+      <li><b>Face കാണിക്കാൻ മടിയുള്ളവർ:</b> faceless page വെച്ച് തുടങ്ങാം</li>
+      <li><b>Idea ഉണ്ട്, ഉറപ്പില്ല:</b> build ചെയ്യുന്നതിന് മുമ്പ് demand നോക്കാൻ</li>
+      <li><b>Developers:</b> product-ന് മുമ്പ് audience ഉണ്ടാക്കാൻ</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap host">
+  <img src="shyju.jpg" alt="Shyju M" width="800" height="1000" loading="lazy">
+  <div>
+    <p class="kicker hand">your host</p>
+    <h2>Shyju M</h2>
+    <p class="role">Software engineer · 11 yrs as a developer · AI വെച്ച് apps &amp; content build ചെയ്യുന്നു</p>
+    <ul class="ticks">
+      <li><b>24K+ followers</b> @shyju.tech-ൽ: full-time job-ന് ഒപ്പം apps build ചെയ്യുന്നത് share ചെയ്യുന്നു</li>
+      <li><b>30K+ downloads</b> എന്റെ സ്വന്തം app-ന്</li>
+      <li><b>ഒരു faceless page</b> AI വെച്ച് run ചെയ്യുന്നു: ഒരു reel 1.26 lakh views</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="box">
+    <h3>Pay ചെയ്യുന്നതിന് മുമ്പ് വായിക്കൂ</h3>
+    <ul class="ticks need">
+      <li><b>Laptop</b> (Mac / Windows). Phone-ൽ കാണാം, build ചെയ്യാൻ laptop വേണം.</li>
+      <li><b>Claude paid plan</b> (~$20/month). System ഇതിലാണ് run ചെയ്യുന്നത്.</li>
+      <li>Google Gemini API key (billing on). Voice-ന് ഒരു reel-ന് ഏതാനും രൂപ.</li>
+      <li>Coding അറിയേണ്ട. ഓരോ step-ഉം കാണിക്കും.</li>
+    </ul>
+  </div>
+  <p class="honest">ഇതൊരു system ആണ്. Income guarantee-യോ growth guarantee-യോ അല്ല. ഒരു idea-ക്ക് demand ഉണ്ടോ എന്ന് നേരത്തെ അറിയാനുള്ള വഴിയാണ്. Demand ഇല്ലെന്ന് അറിയുന്നതും ഒരു result ആണ്: മാസങ്ങളുടെ build ലാഭം.</p>
+</div></section>
+
+<section id="register"><div class="wrap">
+  <div class="seats">
+    <div>
+      <h2>10-seat rule</h2>
+      <p><b style="color:#fff">Thu, 21 Jan 2027, 11:59 PM IST</b>-ന് മുമ്പ് 10 പേർ register ചെയ്തില്ലെങ്കിൽ webinar cancel. എല്ലാവർക്കും 24 മണിക്കൂറിനുള്ളിൽ <b style="color:var(--yellow)">full refund</b>.</p>
+      <div class="cd" aria-label="Registration closes in"><div><b id="dd">–</b><span>days</span></div><div><b id="hh">–</b><span>hours</span></div><div><b id="mm">–</b><span>mins</span></div></div>
+    </div>
+    <div>
+      <div class="price">₹499<small>one-time</small></div>
+      <p style="margin:8px 0 18px">Live session · recording · starter kit · 7-day support</p>
+      <a class="btn btn-red" style="width:100%" href="REGISTER_LINK" data-cta="seats">Register now →</a>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap" style="max-width:800px">
+  <h2>FAQ</h2>
+  <details><summary>Malayalam-ൽ ആണോ?</summary><p>അതെ. Technical words English-ൽ.</p></details>
+  <details><summary>Recording കിട്ടുമോ?</summary><p>Register ചെയ്ത എല്ലാവർക്കും കിട്ടും.</p></details>
+  <details><summary>Coding അറിയണോ?</summary><p>വേണ്ട. Install മുതൽ ഓരോ step-ഉം screen share ചെയ്ത് കാണിക്കും.</p></details>
+  <details><summary>ഇതിൽ നിന്ന് income ഉണ്ടാകുമോ?</summary><p>ഉറപ്പ് പറയാൻ പറ്റില്ല, ഈ webinar income promise ചെയ്യുന്നില്ല. Full product build ചെയ്യുന്നതിന് മുമ്പ് ആളുകൾക്ക് അത് വേണോ എന്ന് check ചെയ്യാനുള്ള system ആണ് കാണിക്കുന്നത്.</p></details>
+  <details><summary>Instagram automation safe ആണോ?</summary><p>ഓരോ post-ഉം നിങ്ങൾ തന്നെ approve ചെയ്യും. Auto-DM, keyword comment ചെയ്തവർക്ക് മാത്രം, Instagram അംഗീകരിച്ച tools വഴി. Bots, mass DM, mass posting ഒന്നുമില്ല.</p></details>
+  <details><summary>Refund ഉണ്ടോ?</summary><p>10 പേർ ആയില്ലെങ്കിൽ full refund. Session നടന്നതിന് ശേഷം refund ഇല്ല.</p></details>
+</div></section>
+
+<footer>
+  <div class="links"><a href="/">shyju.tech</a><a href="https://www.instagram.com/shyju.tech/" target="_blank" rel="noopener">Instagram</a></div>
+  © 2026 Shyju M · shyju.tech
+</footer>
+
+<div class="sticky"><div class="wrap">
+  <div class="t">Sat 23 Jan · 7 PM IST<span>Live · Malayalam · ₹499</span></div>
+  <a class="btn btn-red btn-sm" href="#register">Register</a>
+</div></div>
+
+<script>
+{
+  const end=new Date('2027-01-21T23:59:00+05:30').getTime();
+  const $=id=>document.getElementById(id);
+  const tick=()=>{const s=Math.max(0,Math.floor((end-Date.now())/1000));
+    $('dd').textContent=Math.floor(s/86400);$('hh').textContent=Math.floor(s%86400/3600);$('mm').textContent=Math.floor(s%3600/60);};
+  tick();setInterval(tick,30000);
+}
+</script>
+</body>
+</html>
