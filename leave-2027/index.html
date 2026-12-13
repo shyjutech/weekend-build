@@ -2,56 +2,82 @@
 <title>2027 Leave Planner · Kerala</title>
 <meta name="description" content="Kerala 2027: plan your leave around public holidays and get the longest breaks. Free tool by @shyju.tech">
 <meta property="og:title" content="2027 Leave Planner · Kerala"><meta property="og:description" content="കുറഞ്ഞ leave, കൂടുതൽ അവധി. Onam 2027: 2 leave = 9 days off.">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Caveat:wght@700&family=Noto+Sans+Malayalam:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0E140C;--card:#151D12;--line:#2A3623;--y:#C6E22A;--mute:#9BA38E;--red:#FF6B5A;--blue:#6FA8FF}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#F1F4EA;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Malayalam",sans-serif;
-background-image:linear-gradient(rgba(214,240,160,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(214,240,160,.04) 1px,transparent 1px);background-size:28px 28px}
-.w{max-width:560px;margin:0 auto;padding:22px 16px 60px}
-.tag{display:inline-block;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:3px;color:var(--y);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
-h1{font-size:34px;line-height:1.05;margin:14px 0 6px;letter-spacing:-1px}h1 b{background:var(--y);color:#0B0F08;padding:0 8px;border-radius:8px}
-.sub{color:var(--mute);margin:0 0 18px;font-size:16px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
-.lbl{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:2px;color:var(--mute);margin-bottom:10px}
-.row{display:flex;align-items:center;gap:12px}
-.step{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#0B100A;color:#fff;font-size:24px;font-weight:700}
-.num{font-size:40px;font-weight:800;min-width:64px;text-align:center}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#0B100A;color:#DDE3D2;border-radius:99px;padding:10px 14px;font-size:14px;font-weight:600}
-.chip.on{background:var(--y);color:#0B0F08;border-color:var(--y)}
-details summary{cursor:pointer;font-weight:700}
-.hl{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed #223019;font-size:14px}.hl span{color:var(--mute);font:600 12px ui-monospace,Menlo,monospace;min-width:84px}
-.big{font-size:20px;font-weight:700}.big b{font-size:44px;color:var(--y);display:block;line-height:1.05;letter-spacing:-1px}
-.br{border-left:4px solid var(--y);padding:12px 14px;margin:10px 0;background:#10170E;border-radius:0 14px 14px 0}
-.br .d{font-weight:800;font-size:17px}.br .m{color:var(--mute);font-size:13px;margin-top:3px}.br .t{margin-top:6px;font-size:14px}.br .t i{font-style:normal;background:#2A1814;color:var(--red);border-radius:6px;padding:1px 7px;margin-right:4px;font-weight:700}
-.pill{float:right;background:var(--y);color:#0B0F08;font-weight:800;border-radius:99px;padding:3px 10px;font-size:13px}
-.cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.mo{font-size:10px;min-width:0}.mo h4{margin:0 0 4px;font-size:12px;color:var(--mute)}
-.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.g i{display:block;aspect-ratio:1;border-radius:3px;background:#1A2316}
-.g i.wo{background:#2C3A26}.g i.h{background:var(--blue)}.g i.l{background:var(--red)}.g i.k{outline:2px solid var(--y);outline-offset:-2px}
-.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}.lg em{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-.btn{display:block;width:100%;text-align:center;background:var(--y);color:#0B0F08;font-weight:800;font-size:17px;border:0;border-radius:14px;padding:15px;margin-top:12px;text-decoration:none}
-.btn.g2{background:transparent;color:#fff;border:1px solid var(--line)}
-.ft{color:var(--mute);font-size:12px;line-height:1.6;margin-top:24px}.ft a{color:var(--y)}
-</style></head><body><div class="w">
-<span class="tag">KERALA · 2027 · FREE TOOL</span>
-<h1>കുറഞ്ഞ leave,<br><b>കൂടുതൽ അവധി</b></h1>
+:root{--ink:#121212;--muted:#5b5b6b;--line:#ece6f5;--cream:#fdf7ec;--lilac:#f3ecff;--card:#fff;
+ --yellow:#ffe55c;--pink:#ffc9dc;--green:#c8f2cf;--blue:#d6d8ff;--peach:#ffd9b3;--red:#ef1f4b;--navy:#101828}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,"Noto Sans Malayalam",system-ui,sans-serif;color:var(--ink);line-height:1.55;
+ background:radial-gradient(circle at 90% 0%,#fff3d6 0,transparent 35%),radial-gradient(circle at 0% 40%,#ffe1ec 0,transparent 30%),linear-gradient(170deg,var(--cream),var(--lilac));background-attachment:fixed;overflow-x:hidden}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(253,247,236,.85);border-bottom:1px solid rgba(0,0,0,.04)}
+nav .in{max-width:620px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:900 20px Poppins;letter-spacing:-.5px;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo .stop{color:var(--red)}.logo .dot{width:32px;height:32px;border-radius:10px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-size:17px}
+.navl{font-weight:600;font-size:14px;text-decoration:none;color:var(--muted)}
+.w{max-width:620px;margin:0 auto;padding:26px 18px 60px}
+.tag{display:inline-block;font:800 12px Poppins;letter-spacing:1.5px;text-transform:uppercase;background:#fff;border-radius:30px;padding:7px 14px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.hand{font-family:Caveat,cursive;font-weight:700;font-size:28px;color:#333;margin-top:14px;display:block}
+h1{font:900 clamp(36px,9vw,52px)/1.08 Poppins,"Noto Sans Malayalam";letter-spacing:-1.5px;margin:2px 0 10px}
+.mk{position:relative;display:inline-block;z-index:1;padding:0 .15em}
+.mk::before{content:"";position:absolute;inset:18% -2px 6% -2px;z-index:-1;border-radius:10px 22px 14px 20px;transform:rotate(-1.2deg);background:var(--yellow)}
+.sub{color:var(--muted);font-size:17px;margin-bottom:8px}
+.box{background:#fff;border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 10px 26px rgba(0,0,0,.06)}
+.lbl{font:700 12px Poppins;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.row{display:flex;align-items:center;gap:14px}
+.step{width:50px;height:50px;border-radius:14px;border:0;background:var(--navy);color:#fff;font:700 24px Poppins;cursor:pointer}
+.num{font:900 44px Poppins;min-width:70px;text-align:center;letter-spacing:-1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:0;background:var(--lilac);color:var(--ink);border-radius:30px;padding:10px 16px;font:600 14px Poppins;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff}
+details summary{cursor:pointer;font-weight:700;font-size:15px}
+.hrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.hrow span{color:var(--muted);font-weight:600;font-size:12px;min-width:88px}
+.hrow input{accent-color:var(--red);width:18px;height:18px}
+.big{font-size:18px;font-weight:600;color:var(--muted)}.big b{font:900 46px/1.05 Poppins;color:var(--ink);display:block;letter-spacing:-1.5px}
+.big b::after{content:"";display:block;width:120px;height:10px;background:var(--yellow);border-radius:8px;margin-top:4px;transform:rotate(-1deg)}
+.br{background:var(--cream);border-radius:18px;padding:14px 16px;margin:12px 0;position:relative}
+.br:nth-child(4n+1){background:#fff8d6}.br:nth-child(4n+2){background:#ffeef4}.br:nth-child(4n+3){background:#e9f9ec}.br:nth-child(4n+4){background:#eeefff}
+.br .d{font-weight:800;font-size:16px;padding-right:80px}.br .m{color:var(--muted);font-size:13px;margin-top:2px}
+.br .t{margin-top:8px;font-size:14px;font-weight:600}.br .t i{font-style:normal;background:var(--red);color:#fff;border-radius:8px;padding:2px 8px;margin:2px 4px 2px 0;display:inline-block;font-weight:700}
+.pill{position:absolute;right:12px;top:12px;background:var(--navy);color:var(--yellow);font-weight:800;border-radius:30px;padding:4px 11px;font-size:13px}
+.cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.mo{min-width:0}.mo h4{font:700 12px Poppins;color:var(--muted);margin-bottom:4px}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.g i{display:block;aspect-ratio:1;border-radius:3px;background:#f1edf7}
+.g i.wo{background:#d9d3e6}.g i.h{background:#6d74ff}.g i.l{background:var(--red)}.g i.k{outline:2px solid var(--navy);outline-offset:-1px}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px}.lg em{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;font:700 17px Poppins;padding:15px 26px;border-radius:16px;text-decoration:none;border:0;cursor:pointer;margin-top:12px}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 12px 26px rgba(239,31,75,.3)}
+.btn-ghost{background:#fff;color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.ft{color:var(--muted);font-size:12.5px;line-height:1.65;margin-top:26px}.ft a{font-weight:700}
+</style></head><body>
+<nav><div class="in"><a class="logo" href="/"><span class="dot">⚡</span><span>shyju<span class="stop">.</span>tech</span></a><a class="navl" href="/">← Home</a></div></nav>
+<div class="w">
+<span class="tag">🌴 Kerala · 2027 · Free tool</span>
+<span class="hand">kurachu leave, orupaadu avadhi ✌️</span>
+<h1>കുറഞ്ഞ leave,<br><span class="mk">കൂടുതൽ അവധി</span></h1>
 <p class="sub">Enter your leave days. We find the longest breaks around Kerala's 2027 public holidays.</p>
 
-<div class="box"><div class="lbl">LEAVE DAYS YOU CAN TAKE</div>
-<div class="row"><button class="step" id="mn">−</button><div class="num" id="lv">12</div><button class="step" id="pl">+</button></div></div>
+<div class="box"><div class="lbl">Leave days you can take</div>
+<div class="row"><button class="step" id="mn" aria-label="Less">−</button><div class="num" id="lv">12</div><button class="step" id="pl" aria-label="More">+</button></div></div>
 
-<div class="box"><div class="lbl">YOUR WEEKLY OFF</div>
+<div class="box"><div class="lbl">Your weekly off</div>
 <div class="chips" id="wk"><button class="chip on" data-v="satsun">Sat + Sun</button><button class="chip" data-v="sun">Sunday only</button><button class="chip" data-v="govt">Sun + 2nd Sat (Govt)</button></div></div>
 
 <div class="box"><details><summary>Holidays (<span id="hc"></span>) · untick the ones your office doesn't give</summary><div id="hl" style="margin-top:10px"></div></details></div>
 
-<div class="box"><div class="big" id="sum"></div><div id="out"></div></div>
+<div class="box"><div class="big" id="sum"></div><div id="out" style="margin-top:8px"></div></div>
 
-<div class="box"><div class="lbl">YOUR 2027</div><div class="cal" id="cal"></div>
-<div class="lg"><span><em style="background:var(--red)"></em>Take leave</span><span><em style="background:var(--blue)"></em>Holiday</span><span><em style="background:#2C3A26"></em>Weekly off</span><span><em style="outline:2px solid var(--y);background:#1A2316"></em>Your break</span></div></div>
+<div class="box"><div class="lbl">Your 2027</div><div class="cal" id="cal"></div>
+<div class="lg"><span><em style="background:var(--red)"></em>Take leave</span><span><em style="background:#6d74ff"></em>Holiday</span><span><em style="background:#d9d3e6"></em>Weekly off</span><span><em style="outline:2px solid var(--navy);background:#f1edf7"></em>Your break</span></div></div>
 
-<a class="btn" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a>
-<button class="btn g2" id="cp">Copy my plan</button>
+<a class="btn btn-red" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a>
+<button class="btn btn-ghost" id="cp">Copy my plan</button>
 
-<div class="ft">Holidays: Government of Kerala notification, G.O.(P) No. 22/2026/GAD dated 1 Oct 2026 (Kerala Gazette Extraordinary No. 2800, 18 Oct 2026). * Depends on the moon, so the date may change. Private companies follow their own holiday lists, so untick what your office doesn't give. Check with your HR before you book anything.<br>Runs in your browser; nothing you enter is sent anywhere.<br>Made by <a href="https://instagram.com/shyju.tech">@shyju.tech</a></div>
+<div class="ft">Holidays: Government of Kerala notification, G.O.(P) No. 22/2026/GAD dated 1 Oct 2026 (Kerala Gazette Extraordinary No. 2800, 18 Oct 2026). * Depends on the moon, so the date may change. Private companies follow their own holiday lists, so untick what your office doesn't give. Check with your HR before you book anything.<br>Runs in your browser; nothing you enter is sent anywhere.<br>Made by <a href="https://www.instagram.com/shyju.tech/" target="_blank" rel="noopener">@shyju.tech</a> · <a href="/">shyju.tech</a></div>
 </div>
 <script>
 // Kerala 2027 leave planner core. Holidays: G.O.(P) No.22/2026/GAD, Kerala Gazette Extraordinary No.2800, 18 Oct 2026.
@@ -102,7 +128,7 @@ function plan(leaves,weekend,hol){
 const $=id=>document.getElementById(id),MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 let st={lv:12,wk:'satsun',hol:new Set(HOLIDAYS.map(h=>h[0]))};
 const fmt=d=>{const x=new Date(d+'T00:00:00Z');return x.getUTCDate()+' '+MON[x.getUTCMonth()]+' '+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getUTCDay()]};
-function holList(){$('hl').innerHTML=HOLIDAYS.map(([d,n])=>`<label class="hl"><input type="checkbox" data-d="${d}" ${st.hol.has(d)?'checked':''}><span>${fmt(d)}</span>${n}</label>`).join('');
+function holList(){$('hl').innerHTML=HOLIDAYS.map(([d,n])=>`<label class="hrow"><input type="checkbox" data-d="${d}" ${st.hol.has(d)?'checked':''}><span>${fmt(d)}</span>${n}</label>`).join('');
   $('hl').querySelectorAll('input').forEach(c=>c.onchange=()=>{c.checked?st.hol.add(c.dataset.d):st.hol.delete(c.dataset.d);run()})}
 function run(){$('lv').textContent=st.lv;$('hc').textContent=st.hol.size;
   const p=plan(st.lv,st.wk,[...st.hol]),{off,hw}=offDays(st.wk,[...st.hol]);
