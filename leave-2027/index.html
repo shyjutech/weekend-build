@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 Leave Planner · Kerala</title>
+<meta name="description" content="Kerala 2027: plan your leave around public holidays and get the longest breaks. Free tool by @shyju.tech">
+<meta property="og:title" content="2027 Leave Planner · Kerala"><meta property="og:description" content="കുറഞ്ഞ leave, കൂടുതൽ അവധി. Onam 2027: 2 leave = 9 days off.">
+<style>
+:root{--bg:#0E140C;--card:#151D12;--line:#2A3623;--y:#C6E22A;--mute:#9BA38E;--red:#FF6B5A;--blue:#6FA8FF}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#F1F4EA;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Malayalam",sans-serif;
+background-image:linear-gradient(rgba(214,240,160,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(214,240,160,.04) 1px,transparent 1px);background-size:28px 28px}
+.w{max-width:560px;margin:0 auto;padding:22px 16px 60px}
+.tag{display:inline-block;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:3px;color:var(--y);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+h1{font-size:34px;line-height:1.05;margin:14px 0 6px;letter-spacing:-1px}h1 b{background:var(--y);color:#0B0F08;padding:0 8px;border-radius:8px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.lbl{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:2px;color:var(--mute);margin-bottom:10px}
+.row{display:flex;align-items:center;gap:12px}
+.step{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#0B100A;color:#fff;font-size:24px;font-weight:700}
+.num{font-size:40px;font-weight:800;min-width:64px;text-align:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#0B100A;color:#DDE3D2;border-radius:99px;padding:10px 14px;font-size:14px;font-weight:600}
+.chip.on{background:var(--y);color:#0B0F08;border-color:var(--y)}
+details summary{cursor:pointer;font-weight:700}
+.hl{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed #223019;font-size:14px}.hl span{color:var(--mute);font:600 12px ui-monospace,Menlo,monospace;min-width:84px}
+.big{font-size:20px;font-weight:700}.big b{font-size:44px;color:var(--y);display:block;line-height:1.05;letter-spacing:-1px}
+.br{border-left:4px solid var(--y);padding:12px 14px;margin:10px 0;background:#10170E;border-radius:0 14px 14px 0}
+.br .d{font-weight:800;font-size:17px}.br .m{color:var(--mute);font-size:13px;margin-top:3px}.br .t{margin-top:6px;font-size:14px}.br .t i{font-style:normal;background:#2A1814;color:var(--red);border-radius:6px;padding:1px 7px;margin-right:4px;font-weight:700}
+.pill{float:right;background:var(--y);color:#0B0F08;font-weight:800;border-radius:99px;padding:3px 10px;font-size:13px}
+.cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.mo{font-size:10px;min-width:0}.mo h4{margin:0 0 4px;font-size:12px;color:var(--mute)}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.g i{display:block;aspect-ratio:1;border-radius:3px;background:#1A2316}
+.g i.wo{background:#2C3A26}.g i.h{background:var(--blue)}.g i.l{background:var(--red)}.g i.k{outline:2px solid var(--y);outline-offset:-2px}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}.lg em{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.btn{display:block;width:100%;text-align:center;background:var(--y);color:#0B0F08;font-weight:800;font-size:17px;border:0;border-radius:14px;padding:15px;margin-top:12px;text-decoration:none}
+.btn.g2{background:transparent;color:#fff;border:1px solid var(--line)}
+.ft{color:var(--mute);font-size:12px;line-height:1.6;margin-top:24px}.ft a{color:var(--y)}
+</style></head><body><div class="w">
+<span class="tag">KERALA · 2027 · FREE TOOL</span>
+<h1>കുറഞ്ഞ leave,<br><b>കൂടുതൽ അവധി</b></h1>
+<p class="sub">Enter your leave days. We find the longest breaks around Kerala's 2027 public holidays.</p>
+
+<div class="box"><div class="lbl">LEAVE DAYS YOU CAN TAKE</div>
+<div class="row"><button class="step" id="mn">−</button><div class="num" id="lv">12</div><button class="step" id="pl">+</button></div></div>
+
+<div class="box"><div class="lbl">YOUR WEEKLY OFF</div>
+<div class="chips" id="wk"><button class="chip on" data-v="satsun">Sat + Sun</button><button class="chip" data-v="sun">Sunday only</button><button class="chip" data-v="govt">Sun + 2nd Sat (Govt)</button></div></div>
+
+<div class="box"><details><summary>Holidays (<span id="hc"></span>) · untick the ones your office doesn't give</summary><div id="hl" style="margin-top:10px"></div></details></div>
+
+<div class="box"><div class="big" id="sum"></div><div id="out"></div></div>
+
+<div class="box"><div class="lbl">YOUR 2027</div><div class="cal" id="cal"></div>
+<div class="lg"><span><em style="background:var(--red)"></em>Take leave</span><span><em style="background:var(--blue)"></em>Holiday</span><span><em style="background:#2C3A26"></em>Weekly off</span><span><em style="outline:2px solid var(--y);background:#1A2316"></em>Your break</span></div></div>
+
+<a class="btn" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a>
+<button class="btn g2" id="cp">Copy my plan</button>
+
+<div class="ft">Holidays: Government of Kerala notification, G.O.(P) No. 22/2026/GAD dated 1 Oct 2026 (Kerala Gazette Extraordinary No. 2800, 18 Oct 2026). * Depends on the moon, so the date may change. Private companies follow their own holiday lists, so untick what your office doesn't give. Check with your HR before you book anything.<br>Runs in your browser; nothing you enter is sent anywhere.<br>Made by <a href="https://instagram.com/shyju.tech">@shyju.tech</a></div>
+</div>
+<script>
+// Kerala 2027 leave planner core. Holidays: G.O.(P) No.22/2026/GAD, Kerala Gazette Extraordinary No.2800, 18 Oct 2026.
+const HOLIDAYS=[
+ ['2027-01-02','Mannam Jayanthi'],['2027-01-26','Republic Day'],['2027-03-06','Maha Sivarathri'],['2027-03-10','Id-ul-Fitr (Ramzan)*'],
+ ['2027-03-25','Maundy Thursday'],['2027-03-26','Good Friday'],['2027-03-28','Easter'],['2027-04-14','Dr. B.R. Ambedkar Jayanthi'],['2027-04-15','Vishu'],
+ ['2027-05-01','May Day'],['2027-05-17','Bakrid*'],['2027-06-15','Muharram*'],['2027-08-02','Karkadaka Vavu'],
+ ['2027-08-14','Milad-i-Sherif'],['2027-08-15','Independence Day'],['2027-08-24','Sreekrishna Jayanthi'],['2027-08-28','Ayyan Kali Jayanthi'],
+ ['2027-09-11','First Onam'],['2027-09-12','Thiruvonam'],['2027-09-13','Third Onam'],['2027-09-14','Fourth Onam'],
+ ['2027-09-15','Sree Narayana Guru Jayanthi'],['2027-09-22','Sree Narayana Guru Samadhi'],['2027-10-02','Gandhi Jayanthi'],
+ ['2027-10-09','Mahanavami'],['2027-10-10','Vijayadasami'],['2027-10-28','Deepavali'],['2027-12-25','Christmas']];
+const Y=2027,N=365,D0=Date.UTC(Y,0,1);
+const iso=i=>new Date(D0+i*864e5).toISOString().slice(0,10);
+const dow=i=>new Date(D0+i*864e5).getUTCDay();
+function offDays(weekend,hol){ // weekend: 'satsun' | 'sun' | 'govt'
+  const off=new Array(N).fill(false),why=new Array(N).fill(''),hw=new Array(N).fill(false);
+  for(let i=0;i<N;i++){const w=dow(i),dom=+iso(i).slice(8);
+    if(w==0){off[i]=true;why[i]='Sunday'}
+    else if(w==6&&(weekend=='satsun'||(weekend=='govt'&&dom>=8&&dom<=14))){off[i]=true;why[i]=weekend=='govt'?'2nd Saturday':'Saturday'}}
+  const set=new Set(hol);
+  HOLIDAYS.forEach(([d,n])=>{if(!set.has(d))return;const i=Math.round((Date.parse(d)-D0)/864e5);if(!off[i]){off[i]=true;why[i]=n;hw[i]=true}else if(hw[i])why[i]+=' · '+n});
+  return {off,why,hw};
+}
+function plan(leaves,weekend,hol){
+  const {off,why,hw}=offDays(weekend,hol),isH=i=>hw[i];
+  const cand=[];
+  for(let s=0;s<N;s++){ if(s>0&&off[s-1])continue;
+    let w=0,h=0;for(let e=s;e<N&&e<s+24;e++){ if(!off[e])w++; if(isH(e))h++; if(w>Math.min(leaves,12))break;
+      if(e+1<N&&off[e+1])continue; if(w<1||h<1)continue;
+      cand.push({s,e,w,L:e-s+1})}}
+  // best set of non-overlapping breaks: max total days, then fewest leaves (knapsack over breaks sorted by end)
+  cand.sort((x,y)=>x.e-y.e);
+  const n=cand.length,K=leaves,best=[];          // best[j][k] = max days using first j cands, k leaves
+  const prev=cand.map(c=>{let lo=0,hi=n;while(lo<hi){const m=(lo+hi)>>1;if(cand[m].e<c.s-1)lo=m+1;else hi=m}return lo});
+  best.push(new Array(K+1).fill(0));
+  for(let j=1;j<=n;j++){const c=cand[j-1],row=best[j-1].slice();
+    for(let k=c.w;k<=K;k++){const v=best[prev[j-1]][k-c.w]+c.L; if(v>row[k])row[k]=v}best.push(row)}
+  let k=K;while(k>0&&best[n][k-1]==best[n][k])k--;
+  const pick=[];for(let j=n;j>0&&k>0;){const c=cand[j-1];
+    if(best[j][k]==best[j-1][k]){j--;continue} pick.push(c);k-=c.w;j=prev[j-1]}
+  pick.reverse();
+  return {breaks:pick.map(c=>({from:iso(c.s),to:iso(c.e),days:c.L,leaves:c.w,take:[...Array(c.L).keys()].map(q=>c.s+q).filter(i=>!off[i]).map(iso),
+    reasons:[...new Set([...Array(c.L).keys()].map(q=>c.s+q).filter(isH).map(i=>why[i]))]})),
+    used:pick.reduce((a,c)=>a+c.w,0),total:pick.reduce((a,c)=>a+c.L,0)};
+}
+
+
+const $=id=>document.getElementById(id),MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let st={lv:12,wk:'satsun',hol:new Set(HOLIDAYS.map(h=>h[0]))};
+const fmt=d=>{const x=new Date(d+'T00:00:00Z');return x.getUTCDate()+' '+MON[x.getUTCMonth()]+' '+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getUTCDay()]};
+function holList(){$('hl').innerHTML=HOLIDAYS.map(([d,n])=>`<label class="hl"><input type="checkbox" data-d="${d}" ${st.hol.has(d)?'checked':''}><span>${fmt(d)}</span>${n}</label>`).join('');
+  $('hl').querySelectorAll('input').forEach(c=>c.onchange=()=>{c.checked?st.hol.add(c.dataset.d):st.hol.delete(c.dataset.d);run()})}
+function run(){$('lv').textContent=st.lv;$('hc').textContent=st.hol.size;
+  const p=plan(st.lv,st.wk,[...st.hol]),{off,hw}=offDays(st.wk,[...st.hol]);
+  $('sum').innerHTML=`<b>${p.total} days off</b>with ${p.used} leave${p.used==1?'':'s'} · ${p.breaks.length} breaks`;
+  $('out').innerHTML=p.breaks.map(b=>`<div class="br"><span class="pill">${b.days} days</span><div class="d">${fmt(b.from)} → ${fmt(b.to)}</div>
+   <div class="m">${b.reasons.join(' · ')}</div><div class="t">Take leave: ${b.take.map(t=>'<i>'+fmt(t)+'</i>').join(' ')}</div></div>`).join('')||'<p class="sub">Add more leave days to see breaks.</p>';
+  const L=new Set(p.breaks.flatMap(b=>b.take)),K=new Set();p.breaks.forEach(b=>{for(let t=Date.parse(b.from);t<=Date.parse(b.to);t+=864e5)K.add(new Date(t).toISOString().slice(0,10))});
+  let h='';for(let m=0;m<12;m++){const first=new Date(Date.UTC(2027,m,1)),days=new Date(Date.UTC(2027,m+1,0)).getUTCDate();
+    h+=`<div class="mo"><h4>${MON[m]}</h4><div class="g">`+'<i style="visibility:hidden"></i>'.repeat(first.getUTCDay());
+    for(let d=1;d<=days;d++){const i=Math.round((Date.UTC(2027,m,d)-Date.UTC(2027,0,1))/864e5),s=new Date(Date.UTC(2027,m,d)).toISOString().slice(0,10);
+      h+=`<i class="${L.has(s)?'l':hw[i]?'h':off[i]?'wo':''} ${K.has(s)?'k':''}" title="${s}"></i>`}h+='</div></div>'}
+  $('cal').innerHTML=h;
+  const txt=`My 2027 leave plan: ${p.total} days off with ${p.used} leaves\n`+p.breaks.map(b=>`• ${fmt(b.from)} → ${fmt(b.to)} (${b.days} days) · leave: ${b.take.map(fmt).join(', ')}`).join('\n')+`\nMake yours: ${location.href.split('?')[0]}`;
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);$('cp').onclick=()=>{navigator.clipboard.writeText(txt);$('cp').textContent='Copied ✓';setTimeout(()=>$('cp').textContent='Copy my plan',1500)};}
+$('mn').onclick=()=>{st.lv=Math.max(1,st.lv-1);run()};$('pl').onclick=()=>{st.lv=Math.min(30,st.lv+1);run()};
+$('wk').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$('wk').querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');st.wk=c.dataset.v;run()});
+holList();run();
+</script></body></html>
