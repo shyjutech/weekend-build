@@ -38,6 +38,14 @@ details summary{cursor:pointer;font-weight:700;font-size:15px}
 .hrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
 .hrow span{color:var(--muted);font-weight:600;font-size:12px;min-width:88px}
 .hrow input{accent-color:var(--red);width:18px;height:18px}
+.hed summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:16px}
+.hed summary::-webkit-details-marker{display:none}.hed summary b{background:var(--navy);color:var(--yellow);border-radius:30px;padding:5px 12px;font-size:13px;white-space:nowrap}
+.hed[open] summary b::after{content:" ▲"}.hed:not([open]) summary b::after{content:" ▼"}
+.hint{color:var(--muted);font-size:13px;margin-top:4px}
+.mini{display:flex;gap:8px;margin:12px 0 4px}.mini button{font:700 13px Poppins;border:0;border-radius:30px;padding:7px 14px;background:#f1edf7;color:var(--ink);cursor:pointer}
+.add{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.add input{font:500 14px Poppins;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0}
+.add input[type=text]{flex:1 1 140px}.add button{font:700 14px Poppins;border:0;border-radius:12px;padding:9px 16px;background:var(--navy);color:#fff;cursor:pointer}
+.hrow .x{margin-left:auto;border:0;background:none;color:var(--red);font-size:18px;cursor:pointer;padding:0 4px}
 .big{font-size:18px;font-weight:600;color:var(--muted)}.big b{font:900 46px/1.05 Poppins;color:var(--ink);display:block;letter-spacing:-1.5px}
 .big b::after{content:"";display:block;width:120px;height:10px;background:var(--yellow);border-radius:8px;margin-top:4px;transform:rotate(-1deg)}
 .br{background:var(--cream);border-radius:18px;padding:14px 16px;margin:12px 0;position:relative}
@@ -67,7 +75,14 @@ details summary{cursor:pointer;font-weight:700;font-size:15px}
 <div class="box"><div class="lbl">Your weekly off</div>
 <div class="chips" id="wk"><button class="chip on" data-v="satsun">Sat + Sun</button><button class="chip" data-v="sun">Sunday only</button><button class="chip" data-v="govt">Sun + 2nd Sat (Govt)</button></div></div>
 
-<div class="box"><details><summary>Holidays (<span id="hc"></span>) · untick the ones your office doesn't give</summary><div id="hl" style="margin-top:10px"></div></details></div>
+<div class="box"><details class="hed" id="hed"><summary>Your office holidays <b><span id="hc"></span> · Edit</b></summary>
+<div class="hint">Starts with Kerala's government list. Office doesn't give Avittam, Pesaha or Guru Samadhi? Untick them. Got a holiday that isn't here? Add it below.</div>
+<div class="mini"><button id="hall">Tick all</button><button id="hnone">Clear all</button></div>
+<div id="hl"></div>
+<div class="lbl" style="margin-top:16px">Add your company holiday</div>
+<div class="add"><input type="date" id="cd" min="2027-01-01" max="2027-12-31" aria-label="Date"><input type="text" id="cn" placeholder="Name (optional)" maxlength="40"><button id="cadd">+ Add</button></div>
+</details>
+<div class="hint" id="hsum" style="margin-top:8px"></div></div>
 
 <div class="box"><div class="big" id="sum"></div><div id="out" style="margin-top:8px"></div></div>
 
@@ -77,16 +92,16 @@ details summary{cursor:pointer;font-weight:700;font-size:15px}
 <a class="btn btn-red" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a>
 <button class="btn btn-ghost" id="cp">Copy my plan</button>
 
-<div class="ft">Holidays: Government of Kerala notification, G.O.(P) No. 22/2026/GAD dated 1 Oct 2026 (Kerala Gazette Extraordinary No. 2800, 18 Oct 2026). * Depends on the moon, so the date may change. Private companies follow their own holiday lists, so untick what your office doesn't give. Check with your HR before you book anything.<br>Runs in your browser; nothing you enter is sent anywhere.<br>Made by <a href="https://www.instagram.com/shyju.tech/" target="_blank" rel="noopener">@shyju.tech</a> · <a href="/">shyju.tech</a></div>
+<div class="ft">Holidays: Government of Kerala notification, G.O.(P) No. 22/2026/GAD dated 1 Oct 2026 (Kerala Gazette Extraordinary No. 2800, 18 Oct 2026). * Depends on the moon, so the date may change. Private companies follow their own holiday lists, so edit "Your office holidays" to match yours. Check with your HR before you book anything.<br>Runs in your browser; nothing you enter is sent anywhere. Your holiday choices are saved on this device only.<br>Made by <a href="https://www.instagram.com/shyju.tech/" target="_blank" rel="noopener">@shyju.tech</a> · <a href="/">shyju.tech</a></div>
 </div>
 <script>
 // Kerala 2027 leave planner core. Holidays: G.O.(P) No.22/2026/GAD, Kerala Gazette Extraordinary No.2800, 18 Oct 2026.
 const HOLIDAYS=[
  ['2027-01-02','Mannam Jayanthi'],['2027-01-26','Republic Day'],['2027-03-06','Maha Sivarathri'],['2027-03-10','Id-ul-Fitr (Ramzan)*'],
- ['2027-03-25','Maundy Thursday'],['2027-03-26','Good Friday'],['2027-03-28','Easter'],['2027-04-14','Dr. B.R. Ambedkar Jayanthi'],['2027-04-15','Vishu'],
+ ['2027-03-25','Maundy Thursday (Pesaha)'],['2027-03-26','Good Friday'],['2027-03-28','Easter'],['2027-04-14','Dr. B.R. Ambedkar Jayanthi'],['2027-04-15','Vishu'],
  ['2027-05-01','May Day'],['2027-05-17','Bakrid*'],['2027-06-15','Muharram*'],['2027-08-02','Karkadaka Vavu'],
  ['2027-08-14','Milad-i-Sherif'],['2027-08-15','Independence Day'],['2027-08-24','Sreekrishna Jayanthi'],['2027-08-28','Ayyan Kali Jayanthi'],
- ['2027-09-11','First Onam'],['2027-09-12','Thiruvonam'],['2027-09-13','Third Onam'],['2027-09-14','Fourth Onam'],
+ ['2027-09-11','First Onam (Uthradam)'],['2027-09-12','Thiruvonam'],['2027-09-13','Third Onam (Avittam)'],['2027-09-14','Fourth Onam (Chathayam)'],
  ['2027-09-15','Sree Narayana Guru Jayanthi'],['2027-09-22','Sree Narayana Guru Samadhi'],['2027-10-02','Gandhi Jayanthi'],
  ['2027-10-09','Mahanavami'],['2027-10-10','Vijayadasami'],['2027-10-28','Deepavali'],['2027-12-25','Christmas']];
 const Y=2027,N=365,D0=Date.UTC(Y,0,1);
@@ -97,8 +112,7 @@ function offDays(weekend,hol){ // weekend: 'satsun' | 'sun' | 'govt'
   for(let i=0;i<N;i++){const w=dow(i),dom=+iso(i).slice(8);
     if(w==0){off[i]=true;why[i]='Sunday'}
     else if(w==6&&(weekend=='satsun'||(weekend=='govt'&&dom>=8&&dom<=14))){off[i]=true;why[i]=weekend=='govt'?'2nd Saturday':'Saturday'}}
-  const set=new Set(hol);
-  HOLIDAYS.forEach(([d,n])=>{if(!set.has(d))return;const i=Math.round((Date.parse(d)-D0)/864e5);if(!off[i]){off[i]=true;why[i]=n;hw[i]=true}else if(hw[i])why[i]+=' · '+n});
+  hol.forEach(([d,n])=>{const i=Math.round((Date.parse(d)-D0)/864e5);if(!off[i]){off[i]=true;why[i]=n;hw[i]=true}else if(hw[i])why[i]+=' · '+n});
   return {off,why,hw};
 }
 function plan(leaves,weekend,hol){
@@ -126,12 +140,24 @@ function plan(leaves,weekend,hol){
 
 
 const $=id=>document.getElementById(id),MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-let st={lv:12,wk:'satsun',hol:new Set(HOLIDAYS.map(h=>h[0]))};
+const KEY='leave2027';let st={lv:12,wk:'satsun',hol:new Set(HOLIDAYS.map(h=>h[0])),cus:[]};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v){st.lv=v.lv||12;st.wk=v.wk||'satsun';st.hol=new Set(v.hol);st.cus=(v.cus||[]).filter(c=>/^2027-\d\d-\d\d$/.test(c[0]))}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({lv:st.lv,wk:st.wk,hol:[...st.hol],cus:st.cus}))}catch(e){}};
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const active=()=>HOLIDAYS.filter(h=>st.hol.has(h[0])).concat(st.cus).sort((a,b)=>a[0]<b[0]?-1:1);
 const fmt=d=>{const x=new Date(d+'T00:00:00Z');return x.getUTCDate()+' '+MON[x.getUTCMonth()]+' '+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getUTCDay()]};
-function holList(){$('hl').innerHTML=HOLIDAYS.map(([d,n])=>`<label class="hrow"><input type="checkbox" data-d="${d}" ${st.hol.has(d)?'checked':''}><span>${fmt(d)}</span>${n}</label>`).join('');
-  $('hl').querySelectorAll('input').forEach(c=>c.onchange=()=>{c.checked?st.hol.add(c.dataset.d):st.hol.delete(c.dataset.d);run()})}
-function run(){$('lv').textContent=st.lv;$('hc').textContent=st.hol.size;
-  const p=plan(st.lv,st.wk,[...st.hol]),{off,hw}=offDays(st.wk,[...st.hol]);
+function holList(){$('hl').innerHTML=HOLIDAYS.map(([d,n])=>`<label class="hrow"><input type="checkbox" data-d="${d}" ${st.hol.has(d)?'checked':''}><span>${fmt(d)}</span>${n}</label>`).join('')
+   +st.cus.map(([d,n],j)=>`<div class="hrow"><input type="checkbox" checked disabled><span>${fmt(d)}</span>${esc(n)} <button class="x" data-j="${j}" aria-label="Remove">✕</button></div>`).join('');
+  $('hl').querySelectorAll('input[data-d]').forEach(c=>c.onchange=()=>{c.checked?st.hol.add(c.dataset.d):st.hol.delete(c.dataset.d);run()});
+  $('hl').querySelectorAll('.x').forEach(b=>b.onclick=()=>{st.cus.splice(+b.dataset.j,1);holList();run()})}
+$('hall').onclick=()=>{st.hol=new Set(HOLIDAYS.map(h=>h[0]));holList();run()};
+$('hnone').onclick=()=>{st.hol=new Set();holList();run()};
+$('cadd').onclick=()=>{const d=$('cd').value;if(!/^2027-\d\d-\d\d$/.test(d)){$('cd').focus();return}
+  if(st.cus.some(c=>c[0]==d)||st.hol.has(d))return;const h=HOLIDAYS.find(x=>x[0]==d);
+  if(h){st.hol.add(d)}else st.cus.push([d,$('cn').value.trim()||'Company holiday']);$('cd').value='';$('cn').value='';holList();run()};
+function run(){save();const A=active();$('lv').textContent=st.lv;$('hc').textContent=A.length;
+  const off0=HOLIDAYS.length-st.hol.size;$('hsum').textContent=(off0||st.cus.length)?`Using your list: ${off0?off0+' govt holiday'+(off0==1?'':'s')+' removed':''}${off0&&st.cus.length?', ':''}${st.cus.length?st.cus.length+' company holiday'+(st.cus.length==1?'':'s')+' added':''}.`:'Using Kerala govt holidays. Tap Edit to match your office.';
+  const p=plan(st.lv,st.wk,A),{off,hw}=offDays(st.wk,A);
   $('sum').innerHTML=`<b>${p.total} days off</b>with ${p.used} leave${p.used==1?'':'s'} · ${p.breaks.length} breaks`;
   $('out').innerHTML=p.breaks.map(b=>`<div class="br"><span class="pill">${b.days} days</span><div class="d">${fmt(b.from)} → ${fmt(b.to)}</div>
    <div class="m">${b.reasons.join(' · ')}</div><div class="t">Take leave: ${b.take.map(t=>'<i>'+fmt(t)+'</i>').join(' ')}</div></div>`).join('')||'<p class="sub">Add more leave days to see breaks.</p>';
@@ -145,5 +171,5 @@ function run(){$('lv').textContent=st.lv;$('hc').textContent=st.hol.size;
   $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);$('cp').onclick=()=>{navigator.clipboard.writeText(txt);$('cp').textContent='Copied ✓';setTimeout(()=>$('cp').textContent='Copy my plan',1500)};}
 $('mn').onclick=()=>{st.lv=Math.max(1,st.lv-1);run()};$('pl').onclick=()=>{st.lv=Math.min(30,st.lv+1);run()};
 $('wk').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$('wk').querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');st.wk=c.dataset.v;run()});
-holList();run();
+$('wk').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.v==st.wk));holList();run();
 </script></body></html>
