@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appraisal from your git log · shyju.tech</title>
+<meta name="description" content="One git command + one prompt: turn this year's commits into self-appraisal achievements. Free guide by @shyju.tech">
+<meta property="og:title" content="Appraisal എഴുതാൻ git മതി"><meta property="og:description" content="One command + one prompt. Your commits become your achievements.">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Caveat:wght@700&family=Noto+Sans+Malayalam:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121212;--muted:#5b5b6b;--line:#ece6f5;--cream:#fdf7ec;--lilac:#f3ecff;--card:#fff;
+ --yellow:#ffe55c;--pink:#ffc9dc;--green:#c8f2cf;--blue:#d6d8ff;--peach:#ffd9b3;--red:#ef1f4b;--navy:#101828}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,"Noto Sans Malayalam",system-ui,sans-serif;color:var(--ink);line-height:1.55;
+ background:radial-gradient(circle at 90% 0%,#fff3d6 0,transparent 35%),radial-gradient(circle at 0% 40%,#ffe1ec 0,transparent 30%),linear-gradient(170deg,var(--cream),var(--lilac));background-attachment:fixed;overflow-x:hidden}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(253,247,236,.85);border-bottom:1px solid rgba(0,0,0,.04)}
+nav .in{max-width:620px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:900 20px Poppins;letter-spacing:-.5px;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo .stop{color:var(--red)}.logo .dot{width:32px;height:32px;border-radius:10px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-size:17px}
+.navl{font-weight:600;font-size:14px;text-decoration:none;color:var(--muted)}
+.w{max-width:620px;margin:0 auto;padding:26px 18px 60px}
+.tag{display:inline-block;font:800 12px Poppins;letter-spacing:1.5px;text-transform:uppercase;background:#fff;border-radius:30px;padding:7px 14px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.hand{font-family:Caveat,cursive;font-weight:700;font-size:28px;color:#333;margin-top:14px;display:block}
+h1{font:900 clamp(36px,9vw,52px)/1.08 Poppins,"Noto Sans Malayalam";letter-spacing:-1.5px;margin:2px 0 10px}
+.mk{position:relative;display:inline-block;z-index:1;padding:0 .15em}
+.mk::before{content:"";position:absolute;inset:18% -2px 6% -2px;z-index:-1;border-radius:10px 22px 14px 20px;transform:rotate(-1.2deg);background:var(--yellow)}
+.sub{color:var(--muted);font-size:17px;margin-bottom:8px}
+.box{background:#fff;border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 10px 26px rgba(0,0,0,.06)}
+.lbl{font:700 12px Poppins;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.row{display:flex;align-items:center;gap:14px}
+.step{width:50px;height:50px;border-radius:14px;border:0;background:var(--navy);color:#fff;font:700 24px Poppins;cursor:pointer}
+.num{font:900 44px Poppins;min-width:70px;text-align:center;letter-spacing:-1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:0;background:var(--lilac);color:var(--ink);border-radius:30px;padding:10px 16px;font:600 14px Poppins;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff}
+details summary{cursor:pointer;font-weight:700;font-size:15px}
+.hrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.hrow span{color:var(--muted);font-weight:600;font-size:12px;min-width:88px}
+.hrow input{accent-color:var(--red);width:18px;height:18px}
+.hed summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:16px}
+.hed summary::-webkit-details-marker{display:none}.hed summary b{background:var(--navy);color:var(--yellow);border-radius:30px;padding:5px 12px;font-size:13px;white-space:nowrap}
+.hed[open] summary b::after{content:" ▲"}.hed:not([open]) summary b::after{content:" ▼"}
+.hint{color:var(--muted);font-size:13px;margin-top:4px}
+.mini{display:flex;gap:8px;margin:12px 0 4px}.mini button{font:700 13px Poppins;border:0;border-radius:30px;padding:7px 14px;background:#f1edf7;color:var(--ink);cursor:pointer}
+.add{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.add input{font:500 14px Poppins;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0}
+.add input[type=text]{flex:1 1 140px}.add button{font:700 14px Poppins;border:0;border-radius:12px;padding:9px 16px;background:var(--navy);color:#fff;cursor:pointer}
+.hrow .x{margin-left:auto;border:0;background:none;color:var(--red);font-size:18px;cursor:pointer;padding:0 4px}
+.big{font-size:18px;font-weight:600;color:var(--muted)}.big b{font:900 46px/1.05 Poppins;color:var(--ink);display:block;letter-spacing:-1.5px}
+.big b::after{content:"";display:block;width:120px;height:10px;background:var(--yellow);border-radius:8px;margin-top:4px;transform:rotate(-1deg)}
+.br{background:var(--cream);border-radius:18px;padding:14px 16px;margin:12px 0;position:relative}
+.br:nth-child(4n+1){background:#fff8d6}.br:nth-child(4n+2){background:#ffeef4}.br:nth-child(4n+3){background:#e9f9ec}.br:nth-child(4n+4){background:#eeefff}
+.br .d{font-weight:800;font-size:16px;padding-right:80px}.br .m{color:var(--muted);font-size:13px;margin-top:2px}
+.br .t{margin-top:8px;font-size:14px;font-weight:600}.br .t i{font-style:normal;background:var(--red);color:#fff;border-radius:8px;padding:2px 8px;margin:2px 4px 2px 0;display:inline-block;font-weight:700}
+.pill{position:absolute;right:12px;top:12px;background:var(--navy);color:var(--yellow);font-weight:800;border-radius:30px;padding:4px 11px;font-size:13px}
+.cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.mo{min-width:0}.mo h4{font:700 12px Poppins;color:var(--muted);margin-bottom:4px}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.g i{display:block;aspect-ratio:1;border-radius:3px;background:#f1edf7}
+.g i.wo{background:#d9d3e6}.g i.h{background:#6d74ff}.g i.l{background:var(--red)}.g i.k{outline:2px solid var(--navy);outline-offset:-1px}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px}.lg em{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;font:700 17px Poppins;padding:15px 26px;border-radius:16px;text-decoration:none;border:0;cursor:pointer;margin-top:12px}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 12px 26px rgba(239,31,75,.3)}
+.btn-ghost{background:#fff;color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.ft{color:var(--muted);font-size:12.5px;line-height:1.65;margin-top:26px}.ft a{font-weight:700}
+
+.code{position:relative;background:#101828;color:#e8f0ff;border-radius:16px;padding:16px 16px 16px;font:500 13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;font-variant-ligatures:none;margin-top:8px}
+.code.p{background:#fff8d6;color:#121212;font-family:Poppins,system-ui,sans-serif;font-size:15px}
+.cp{display:block;width:100%;margin-top:10px;font:700 15px Poppins;border:0;border-radius:12px;padding:12px;background:var(--navy);color:#fff;cursor:pointer}
+.cp.ok{background:#1f9d55}
+.tabs{display:flex;gap:8px;margin-bottom:6px}
+.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--yellow);font:800 15px Poppins;margin-right:8px}
+h2{font:800 20px Poppins,"Noto Sans Malayalam";letter-spacing:-.3px;display:flex;align-items:center;margin-bottom:6px}
+.warn{background:#fff0f3;border-left:5px solid var(--red)}
+.warn li{margin:6px 0 6px 18px;font-size:15px}
+.small{color:var(--muted);font-size:14px}
+</style></head><body>
+<nav><div class="in"><a class="logo" href="/"><span class="dot">⚡</span><span>shyju<span class="stop">.</span>tech</span></a><a class="navl" href="/">← Home</a></div></nav>
+<div class="w">
+<span class="tag">📝 Appraisal season · Free</span>
+<span class="hand">git orkkunnund, ningal marannalum ✌️</span>
+<h1>Appraisal എഴുതാൻ<br><span class="mk">git മതി</span></h1>
+<p class="sub">One command pulls this year's commits into a file. One prompt turns them into achievements. Nothing made up.</p>
+
+<div class="box"><h2><span class="n">1</span>Get this year's commits</h2>
+<p class="small">Open a terminal inside your project folder and run this. It saves every commit you made in 2026 to <b>my-year.txt</b>. Got more than one repo? Run it in each one, with a different file name.</p>
+<div class="lbl" style="margin-top:14px">Mac / Linux / Git Bash</div>
+<div class="code" id="c1">git log --all --author=&quot;$(git config user.email)&quot; --since=2026-01-01 --pretty=&quot;%ad %s&quot; --date=short &gt; my-year.txt</div><button class="cp" data-t="c1">Copy</button>
+<div class="lbl" style="margin-top:18px">Windows PowerShell</div>
+<div class="code" id="c2">git log --all --author=&quot;$(git config user.email)&quot; --since=2026-01-01 --pretty=&quot;%ad %s&quot; --date=short | Out-File my-year.txt -Encoding utf8</div><button class="cp" data-t="c2">Copy</button>
+<p class="small" style="margin-top:10px">Empty file? Your commits may use a different email. Run <code>git log --format="%ae" | sort -u</code> to see the emails, then put yours in place of <code>$(git config user.email)</code>.</p></div>
+
+<div class="box warn"><h2>⚠️ Before you paste</h2>
+<ul><li><b>Never</b> paste company code.</li><li>Remove client names and internal project names from the file.</li><li>Commit messages only, and only if your company allows AI tools. Check its policy first.</li></ul></div>
+
+<div class="box"><h2><span class="n">2</span>Give the file to Claude</h2>
+<p class="small">Attach <b>my-year.txt</b> to Claude (or ChatGPT / Gemini) and paste this prompt.</p>
+<div class="code p" id="p1">Here is my git log for this year (one line per commit: date and message).
+Turn it into up to 5 achievements for my self-appraisal.
+For each achievement give: a short title, 2 lines on what I did, the months, and how many commits it took.
+Use only what is in the log. Don&#x27;t add anything that isn&#x27;t in the log. If something is unclear, ask me instead of guessing.</div><button class="cp" data-t="p1">Copy prompt</button></div>
+
+<div class="box"><h2><span class="n">3</span>Make it fit your form</h2>
+<p class="small">Optional follow-ups in the same chat.</p>
+<div class="lbl" style="margin-top:12px">Match your company's format</div>
+<div class="code p" id="p2">Now rewrite these achievements in this format: [paste your company&#x27;s appraisal questions here].
+Keep every fact the same. Don&#x27;t invent numbers.</div><button class="cp" data-t="p2">Copy</button>
+<div class="lbl" style="margin-top:18px">Add real impact numbers</div>
+<div class="code p" id="p3">For each achievement, ask me 2 questions about its impact (users, time saved, bugs fixed) so I can add real numbers myself.</div><button class="cp" data-t="p3">Copy</button></div>
+
+<div class="box"><div class="lbl">What I got</div>
+<p class="small">I ran it on my side-project repo: <b>12 commits → 3 achievements</b>, each with its month and commit count. Read every line before you submit: it's your appraisal, not the AI's.</p></div>
+
+<div class="ft">Free guide by <a href="https://www.instagram.com/shyju.tech/" target="_blank" rel="noopener">@shyju.tech</a> · <a href="/">shyju.tech</a><br>Nothing on this page is sent anywhere. Follow your company's rules on AI tools.</div>
+</div>
+<script>
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{const t=document.getElementById(b.dataset.t).textContent,l=b.textContent;
+ try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+ b.textContent='Copied ✓';b.classList.add('ok');setTimeout(()=>{b.textContent=l;b.classList.remove('ok')},1600)}));
+</script>
+</body></html>
